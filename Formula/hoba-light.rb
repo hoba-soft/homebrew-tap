@@ -1,29 +1,31 @@
 class HobaLight < Formula
   desc "Command-line backup tool"
   homepage "https://github.com/hoba-soft/hoba-light"
-  version "1.2.0"
+  version "1.3.0"
   license "MIT"
 
   depends_on :macos
 
   on_arm do
-    url "https://github.com/hoba-soft/hoba-light/releases/download/v1.2.0/hobalight_1.2.0_darwin_arm64.tar.gz"
-    sha256 "74b1f86a50923eb612f42fa97300eeee4064bf3b9916d6f059c10a377a30f25c"
+    url "https://github.com/hoba-soft/hoba-light/releases/download/v1.3.0/hobalight_1.3.0_darwin_arm64.tar.gz"
+    sha256 "2a5051f6b14d40ba904fbf65e959e6553c4bb30df4fc5e62ecb5c20e308c1d92"
   end
 
   on_intel do
-    url "https://github.com/hoba-soft/hoba-light/releases/download/v1.2.0/hobalight_1.2.0_darwin_amd64.tar.gz"
-    sha256 "fd518393c91e69311b06fb7e0b683d7b7bcc04b588163efd25b8edda67c01deb"
+    url "https://github.com/hoba-soft/hoba-light/releases/download/v1.3.0/hobalight_1.3.0_darwin_amd64.tar.gz"
+    sha256 "cab8dbf9844d85adc0ae459497dee944bc66b4e1f6612c0a799a58f85fd00630"
   end
 
   def install
-    bin.install "hobalight", "hl"
+    bin.install "hobalight", "hobalight-agent", "hobalight-storage", "hobalight-plugin-fs"
+    bin.install_symlink bin/"hobalight" => "hl"
     doc.install "README.md", "LICENSE"
     pkgshare.install "configs", "docs"
   end
 
   test do
     assert_match "hobalight #{version}-", shell_output("#{bin}/hl --version")
+    assert_predicate bin/"hobalight-plugin-fs", :executable?
     source = testpath/"source"
     source.mkpath
     (source/"note.txt").write "Homebrew backup test"
