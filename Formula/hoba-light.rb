@@ -1,19 +1,19 @@
 class HobaLight < Formula
   desc "Command-line backup tool"
   homepage "https://github.com/hoba-soft/hoba-light"
-  version "1.4.0"
+  version "1.5.0"
   license "MIT"
 
   depends_on :macos
 
   on_arm do
-    url "https://github.com/hoba-soft/hoba-light/releases/download/v1.4.0/hobalight_1.4.0_darwin_arm64.tar.gz"
-    sha256 "58dc1136348655f80ad8c998126e6cfdadcab10ef84286de660c2fcc0309adee"
+    url "https://github.com/hoba-soft/hoba-light/releases/download/v1.5.0/hobalight_1.5.0_darwin_arm64.tar.gz"
+    sha256 "8b23f3ed575b6f9fd46cae61ec9542fbcd2a036559d94d2efdcbd7c91478885a"
   end
 
   on_intel do
-    url "https://github.com/hoba-soft/hoba-light/releases/download/v1.4.0/hobalight_1.4.0_darwin_amd64.tar.gz"
-    sha256 "4b8ed9d3f7af03ba92e19ce0f1e7ec4152cf8a04a0921fd126d814aa15b914fb"
+    url "https://github.com/hoba-soft/hoba-light/releases/download/v1.5.0/hobalight_1.5.0_darwin_amd64.tar.gz"
+    sha256 "b4af75aa0d6a6846f11ec478d0dd227604602b2c5c7f41cf7d619faa3210bd30"
   end
 
   def install
