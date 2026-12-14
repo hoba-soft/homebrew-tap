@@ -1,20 +1,13 @@
 class HobaLight < Formula
   desc "Command-line backup tool"
   homepage "https://github.com/hoba-soft/hoba-light"
-  version "1.8.0"
+  url "https://github.com/hoba-soft/hoba-light/releases/download/v1.9.0/hobalight_1.9.0_darwin_arm64.tar.gz"
+  version "1.9.0"
+  sha256 "0b2afb4b48d8209d4e0382954ca672cdc7c6a909b2be8e9587992362bd5eeab7"
   license "MIT"
 
+  depends_on arch: :arm64
   depends_on :macos
-
-  on_arm do
-    url "https://github.com/hoba-soft/hoba-light/releases/download/v1.8.0/hobalight_1.8.0_darwin_arm64.tar.gz"
-    sha256 "396abe1a92cdb4462ddc7797865eabcc6df884fa80a23e120711c231bc2366fe"
-  end
-
-  on_intel do
-    url "https://github.com/hoba-soft/hoba-light/releases/download/v1.8.0/hobalight_1.8.0_darwin_amd64.tar.gz"
-    sha256 "2ae075bf30922e220a31b691fdc471881ff328413468dbb6e8397f93e89b25e0"
-  end
 
   def install
     bin.install "hobalight" => "hl"
@@ -26,9 +19,14 @@ class HobaLight < Formula
     source = testpath/"source"
     source.mkpath
     (source/"note.txt").write "Homebrew backup test"
-    ENV["HOBALIGHT_STORAGE"] = (testpath/"storage").to_s
+    repository = testpath/"storage"
+    repository.mkpath
+    config = repository/"hobalight.conf"
+    config.write "directories: []\n"
+    ENV["HOBALIGHT_CONFIG"] = config.to_s
     system bin/"hl", source
-    assert_predicate testpath/"storage/hobalight.conf", :exist?
+    assert_predicate repository/"objects", :directory?
+    assert_predicate repository/"sessions/index.sqlite", :file?
     assert_match "note.txt", shell_output("#{bin}/hl find note")
   end
 end

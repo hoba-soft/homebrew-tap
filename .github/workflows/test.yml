@@ -11,12 +11,8 @@ permissions:
 
 jobs:
   test:
-    name: Test (${{ matrix.runner }})
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: [macos-15, macos-15-intel]
-    runs-on: ${{ matrix.runner }}
+    name: Test (macOS arm64)
+    runs-on: macos-26
     env:
       HOMEBREW_NO_AUTO_UPDATE: '1'
     steps:

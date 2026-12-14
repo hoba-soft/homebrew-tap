@@ -1,6 +1,6 @@
 # hoba-soft Homebrew tap
 
-Install Hoba Light on macOS (Apple Silicon or Intel):
+Install Hoba Light on macOS (Apple Silicon):
 
 ```sh
 brew install hoba-soft/tap/hoba-light
