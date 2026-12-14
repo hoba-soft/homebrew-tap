@@ -6,7 +6,7 @@ Install Hoba Light on macOS (Apple Silicon or Intel):
 brew install hoba-soft/tap/hoba-light
 ```
 
-Use `hl` or `hobalight`.
+Run `hl --help` to see the available commands.
 
 ```sh
 brew update
