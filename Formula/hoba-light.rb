@@ -1,9 +1,9 @@
 class HobaLight < Formula
   desc "Command-line backup tool"
   homepage "https://github.com/hoba-soft/hoba-light"
-  url "https://github.com/hoba-soft/hoba-light/releases/download/v1.11.0/hobalight_1.11.0_darwin_arm64.tar.gz"
-  version "1.11.0"
-  sha256 "6370c2f2e53e0044594a3755b731e4c89b2be0082d1a34b45cdc04d5b9a82457"
+  url "https://github.com/hoba-soft/hoba-light/releases/download/v1.12.0/hobalight_1.12.0_darwin_arm64.tar.gz"
+  version "1.12.0"
+  sha256 "ef104b6430ab9defa8478c2f031b8caa77bc854a4525eefbfeea5af5c23e4292"
   license "MIT"
 
   depends_on arch: :arm64
